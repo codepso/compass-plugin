@@ -1,0 +1,20 @@
+{
+  "name": "codepso-compass",
+  "interface": {
+    "displayName": "Codepso Compass"
+  },
+  "plugins": [
+    {
+      "name": "codepso",
+      "source": {
+        "source": "local",
+        "path": "./plugins/codepso"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}

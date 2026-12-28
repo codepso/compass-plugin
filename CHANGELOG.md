@@ -1,0 +1,17 @@
+# Changelog
+
+Cambios de cada versión de Codepso Compass, de la más reciente a la más antigua.
+
+## 0.2.2 - 2026-12-28
+
+### Añadido
+
+- Repositorio público [codepso/compass-plugin](https://github.com/codepso/compass-plugin), con el plugin, sus guías y la licencia MIT. Para instalar Compass ya no hace falta acceso a un repositorio privado.
+
+### Cambiado
+
+- Los enlaces del plugin a sus guías abren el repositorio público.
+- El ejemplo de workspace usa `github.com/<organización>/…` en lugar de una cuenta concreta.
+- Las [reglas de Compass](plugins/codepso/skills/setup/assets/compass-rules.md) piden preguntar, al plantear un trabajo nuevo y antes de investigar, si se prefiere trabajarlo con Compass o directamente. Compass propone un change o, si parece pequeño y claro, un quick-change. Los cambios mínimos se hacen sin preguntar. El bloque de Compass del `AGENTS.md` raíz lo recuerda, porque es lo primero que lee el agente.
+- `setup` actualiza el bloque de Compass del `AGENTS.md` raíz si cambió la plantilla. Para recibir la regla nueva en un proyecto ya configurado, ejecuta otra vez `setup`. Si el proyecto no está en español, borra antes ese bloque, de `BEGIN:codepso-compass` a `END:codepso-compass`: `setup` lo escribe y lo traduce de nuevo.
+- `sdd-start` no vuelve a preguntar el tipo de change si el usuario ya lo eligió, salvo que eligiera un quick-change que no cumple sus reglas.

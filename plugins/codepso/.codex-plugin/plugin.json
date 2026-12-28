@@ -1,0 +1,20 @@
+{
+  "name": "codepso",
+  "version": "0.2.2",
+  "description": "Codepso Compass: documentación OKF y desarrollo guiado por especificaciones.",
+  "author": {
+    "name": "Codepso"
+  },
+  "license": "MIT",
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Codepso Compass",
+    "shortDescription": "Documentación OKF y desarrollo guiado por especificaciones",
+    "developerName": "Codepso",
+    "category": "Productivity",
+    "capabilities": [
+      "Read",
+      "Write"
+    ]
+  }
+}

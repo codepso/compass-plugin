@@ -1,0 +1,16 @@
+{
+  "name": "codepso-compass",
+  "owner": {
+    "name": "Codepso"
+  },
+  "plugins": [
+    {
+      "name": "codepso",
+      "source": "./plugins/codepso",
+      "description": "Codepso Compass: documentación OKF y desarrollo guiado por especificaciones."
+    }
+  ],
+  "metadata": {
+    "description": "Codepso Compass: OKF y SDD para proyectos."
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "name": "codepso",
+  "version": "0.2.2",
+  "description": "Codepso Compass: documentaci\u00f3n OKF y desarrollo guiado por especificaciones.",
+  "author": {
+    "name": "Codepso"
+  },
+  "license": "MIT",
+  "displayName": "Codepso Compass"
+}

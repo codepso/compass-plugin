@@ -1,0 +1,38 @@
+<!-- Managed by Codepso Compass. DO NOT EDIT: setup replaces this file. Project rules go in docs/rules.md. -->
+# Codepso Compass
+
+Reglas para trabajar con Compass en este proyecto.
+
+## Forma de trabajo
+
+- Avanza un paso por vez, explica su propósito y espera el resultado.
+- Cuando el usuario plantee un trabajo nuevo que no pertenece a un change, antes de investigar o proponer soluciones, pregúntale si prefiere trabajarlo con Compass o directamente, y espera la respuesta:
+  - Propón un quick-change si parece pequeño y claro; si no, un change. Di el motivo en una línea.
+  - Si también hizo una pregunta, respóndela en el mismo mensaje.
+  - Si elige Compass, usa la skill `sdd-start`. Si elige trabajarlo directamente, no vuelvas a preguntar por el mismo trabajo.
+- Si el usuario ya dijo cómo quiere trabajarlo, síguelo sin preguntar. Si el cambio es mínimo y se corrige enseguida, como un texto, un color o una posición, hazlo directo, también sin preguntar.
+- Si un trabajo directo resulta más costoso de lo que parecía, porque borra o cambia datos guardados, cambia cómo funciona algo que ya se usa u obligaría a rehacer buena parte de lo hecho, detente y pregunta otra vez.
+- Antes de cambiar código, pruebas, configuración, dependencias, scripts o infraestructura, usa la skill `code-rules` de Codepso Compass. No hace falta para cambios solo de documentación.
+
+## Idioma
+
+- Escribe el contenido del proyecto en el idioma de `language.default` en `.codepso/config.yaml`, y el de `docs/changes/` en el de `language.changes`. Sin `changes`, usa `default`; sin `language`, español. El código y sus comentarios usan siempre `default`.
+
+## Documentos
+
+- Antes de crear o revisar documentos, usa la skill `okf-organize` de Codepso Compass: contiene las reglas de nombres, títulos, índices, enlaces e instrucciones compartidas.
+- Si ya existe un documento con el mismo propósito, indica su ruta y propón qué cambiar. Espera la aprobación explícita del usuario antes de crear, editar, mover o eliminar cualquier documento. Las actualizaciones que forman parte de un cambio de código aprobado, como exige `code-rules`, no necesitan una aprobación aparte.
+- Las carpetas e `index.md` de la estructura de `docs/` de Compass se crean siempre, aunque estén vacíos.
+- Describe cada parte del producto en `docs/knowledge/features/<feature>.md`, con sus funcionalidades, sus reglas de negocio y su implementación vigentes. Las decisiones que afectan a todo el ámbito van en `docs/knowledge/architecture.md`, los roles en `roles.md` y los servicios de terceros en `integrations.md`. Con `knowledge.layout: own` en `.codepso/config.yaml`, actualiza los documentos que el proyecto ya tiene en `docs/knowledge/`.
+
+## Agentes y skills
+
+| Carpeta | Qué guarda | ¿Se edita? |
+| --- | --- | --- |
+| `.agents/agents/` | Un `<rol>.md` por agente. | Sí |
+| `.agents/skills/` | Una carpeta por skill, con su `SKILL.md`. | Sí |
+| `.agents/scripts/` | `sync_agents.py`. | No; lo mantiene Compass |
+| `.claude/agents/`, `.codex/agents/` | Agentes generados. | No |
+| `.claude/skills/` | Enlaces a las skills. | No |
+
+Después de crear, cambiar o borrar una skill o un agente, ejecuta `python3 .agents/scripts/sync_agents.py`. Para el formato de `.agents/agents/<rol>.md`, ejecuta `python3 .agents/scripts/sync_agents.py --help`.
