@@ -2,6 +2,17 @@
 
 Cambios de cada versión de Codepso Compass, de la más reciente a la más antigua.
 
+## 0.2.3 - 2026-12-28
+
+### Añadido
+
+- Instalador para macOS y Windows: una sola línea en la terminal instala o actualiza Compass en Claude y en Codex, en macOS también con sus apps, y ofrece instalar los requisitos que falten. La guía [Compass](docs/resources/guides/installation/compass.md) explica cómo usarlo y cómo actualizar.
+- `.codepso/rules.md` empieza con el lineamiento principal de Compass: elegir siempre el camino más simple que cumpla el objetivo y sea seguro. Un proyecto ya configurado lo recibe al ejecutar otra vez `setup`.
+
+### Corregido
+
+- La guía [Requirements](docs/resources/guides/installation/requirements.md) instala en macOS un Python que se puede usar con `python3`.
+
 ## 0.2.2 - 2026-12-28
 
 ### Añadido

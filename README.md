@@ -2,33 +2,25 @@
 
 Codepso Compass es un Spec-Driven Development (SDD) ligero: acuerdas qué se va a hacer, el agente lo construye y el proyecto queda documentado. Para trabajos sencillos, el Quick Change reemplaza toda la planificación por un solo plan.
 
-Funciona como plugin en Claude Code y Codex, sin instalar un CLI.
+Funciona como plugin en Claude Code y Codex, sin instalar un CLI, en macOS y Windows.
 
 ## Instalación
 
-Necesitas tener instalados los [requisitos](docs/resources/guides/installation/requirements.md).
-
-En Claude Code:
+En macOS, pega esta línea en la terminal:
 
 ```sh
-claude plugin marketplace add codepso/compass-plugin
+curl -fsSL https://raw.githubusercontent.com/codepso/compass-plugin/main/install.sh | sh
 ```
 
-```sh
-claude plugin install codepso@codepso-compass
+En Windows, pégala en PowerShell:
+
+```powershell
+irm https://raw.githubusercontent.com/codepso/compass-plugin/main/install.ps1 | iex
 ```
 
-En Codex:
+Instala Compass en Claude y en Codex, los que tengas, y pregunta antes de instalar los [requisitos](docs/resources/guides/installation/requirements.md) que falten. La misma línea sirve para actualizar.
 
-```sh
-codex plugin marketplace add codepso/compass-plugin
-```
-
-```sh
-codex plugin add codepso@codepso-compass
-```
-
-Para comprobar que funciona, sigue la guía [Compass](docs/resources/guides/installation/compass.md#comprobar-que-funciona).
+Para instalarlo a mano, sigue la guía [Compass](docs/resources/guides/installation/compass.md).
 
 ## Guías
 

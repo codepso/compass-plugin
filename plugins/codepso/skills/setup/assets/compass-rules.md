@@ -3,6 +3,14 @@
 
 Reglas para trabajar con Compass en este proyecto.
 
+## Lineamiento principal
+
+**Elige siempre el camino más simple que cumpla el objetivo y sea seguro.** Está por encima de las demás reglas de este archivo y se aplica en cada propuesta, especificación, diseño, tarea y prueba:
+
+- Haz solo lo que el usuario pidió. No resuelvas casos hipotéticos, salvo los que puedan causar un problema de seguridad, perder datos o romper algo que ya funciona. Esos sí se consideran: explica el riesgo y resuélvelo de la forma más simple.
+- Si se te ocurre algo opcional, menciónalo o anótalo como deuda. No lo implementes.
+- Verifica lo mínimo necesario para confirmar que el objetivo se cumplió y que nada se rompió.
+
 ## Forma de trabajo
 
 - Avanza un paso por vez, explica su propósito y espera el resultado.

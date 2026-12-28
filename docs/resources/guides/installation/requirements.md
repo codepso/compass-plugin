@@ -1,6 +1,6 @@
 # Requirements
 
-Lo que necesitas tener instalado para usar Codepso Compass. Ve solo a lo que te falte; después sigue con [Compass](compass.md).
+Lo que necesitas tener instalado para usar Codepso Compass en macOS o Windows. El [instalador](compass.md#instalar) los comprueba y te ofrece instalar los que falten. Para hacerlo a mano, ve solo a lo que te falte; después sigue con [Compass](compass.md).
 
 - [Git](#git) — obligatorio. Guarda el avance de tu trabajo. Cada proyecto debe ser un repositorio de git.
 - [Python 3.10 o posterior](#python) — obligatorio. Compass lo usa para crear y comprobar archivos.
@@ -31,14 +31,6 @@ winget install --id Git.Git -e --source winget
 
 ```bash
 brew install git
-```
-</details>
-
-<details>
-<summary>Linux (Ubuntu o Debian)</summary>
-
-```bash
-sudo apt update && sudo apt install git
 ```
 </details>
 
@@ -88,7 +80,7 @@ En Windows:
 python --version
 ```
 
-En macOS y Linux:
+En macOS:
 
 ```bash
 python3 --version
@@ -110,15 +102,7 @@ winget install --id Python.Python.3.12 -e
 <summary>macOS</summary>
 
 ```bash
-brew install python@3.12
-```
-</details>
-
-<details>
-<summary>Linux (Ubuntu o Debian)</summary>
-
-```bash
-sudo apt update && sudo apt install python3
+brew install python
 ```
 </details>
 
@@ -149,8 +133,6 @@ winget install --id GitHub.cli
 brew install gh
 ```
 </details>
-
-En Linux, sigue la [guía de GitHub CLI](https://github.com/cli/cli/blob/trunk/docs/install_linux.md).
 
 ### Iniciar sesión
 
