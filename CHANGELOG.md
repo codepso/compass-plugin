@@ -2,6 +2,12 @@
 
 Cambios de cada versión de Itaka, de la más reciente a la más antigua.
 
+## 0.2.7 - 2026-12-29
+
+### Cambiado
+
+- Las [reglas de Itaka](plugins/itaka/skills/setup/assets/itaka-rules.md) piden usar las imágenes, dependencias y herramientas que ya están en la computadora, y preguntar antes de descargar o instalar algo. Un proyecto ya configurado las recibe al ejecutar otra vez `setup`.
+
 ## 0.2.6 - 2026-12-29
 
 ### Cambios que rompen

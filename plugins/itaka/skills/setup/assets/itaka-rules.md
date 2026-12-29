@@ -21,6 +21,10 @@ Reglas para trabajar con Itaka en este proyecto.
 - Si el usuario ya dijo cómo quiere trabajarlo, síguelo sin preguntar. Si el cambio es mínimo y se corrige enseguida, como un texto, un color o una posición, hazlo directo, también sin preguntar.
 - Si un trabajo directo resulta más costoso de lo que parecía, porque borra o cambia datos guardados, cambia cómo funciona algo que ya se usa u obligaría a rehacer buena parte de lo hecho, detente y pregunta otra vez.
 - Antes de cambiar código, pruebas, configuración, dependencias, scripts o infraestructura, usa la skill `code-rules` de Itaka. No hace falta para cambios solo de documentación.
+- Usa las imágenes, dependencias y herramientas que ya están en la computadora. Antes de elegir una, revisa cuáles hay.
+- Si un archivo del proyecto pide otra versión, usa la local y avisa de la diferencia. Sugiere descargar la otra solo si el trabajo necesita una función concreta que la versión local no tiene, y di cuál es.
+- Si hace falta descargar o instalar algo, detente y pregunta antes: di qué es, para qué sirve, cuánto pesa y por qué lo local no alcanza. Un plan aprobado o un archivo del proyecto no cuenta como permiso.
+- Al terminar, informa lo que quedó en la computadora. Borra solo lo que tú creaste o descargaste.
 
 ## Idioma
 
