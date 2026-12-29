@@ -1,16 +1,16 @@
 {
-  "name": "codepso-compass",
+  "name": "codepso",
   "owner": {
     "name": "Codepso"
   },
   "plugins": [
     {
-      "name": "codepso",
-      "source": "./plugins/codepso",
-      "description": "Codepso Compass: documentación OKF y desarrollo guiado por especificaciones."
+      "name": "itaka",
+      "source": "./plugins/itaka",
+      "description": "Itaka, by Codepso: documentación OKF y desarrollo guiado por especificaciones."
     }
   ],
   "metadata": {
-    "description": "Codepso Compass: OKF y SDD para proyectos."
+    "description": "Itaka, by Codepso: OKF y SDD para proyectos."
   }
 }

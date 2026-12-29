@@ -1,4 +1,4 @@
 # Installation
 
 - [Requirements](requirements.md) — lo que necesitas tener instalado antes.
-- [Compass](compass.md) — cómo instalar Compass en Claude Code o Codex.
+- [Itaka](itaka.md) — cómo instalar Itaka en Claude Code o Codex.

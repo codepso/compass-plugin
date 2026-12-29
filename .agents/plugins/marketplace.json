@@ -1,14 +1,14 @@
 {
-  "name": "codepso-compass",
+  "name": "codepso",
   "interface": {
-    "displayName": "Codepso Compass"
+    "displayName": "Itaka"
   },
   "plugins": [
     {
-      "name": "codepso",
+      "name": "itaka",
       "source": {
         "source": "local",
-        "path": "./plugins/codepso"
+        "path": "./plugins/itaka"
       },
       "policy": {
         "installation": "AVAILABLE",

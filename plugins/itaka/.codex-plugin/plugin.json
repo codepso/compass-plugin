@@ -1,0 +1,20 @@
+{
+  "name": "itaka",
+  "version": "0.2.6",
+  "description": "Itaka, by Codepso: documentación OKF y desarrollo guiado por especificaciones.",
+  "author": {
+    "name": "Codepso"
+  },
+  "license": "MIT",
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Itaka",
+    "shortDescription": "Documentación OKF y desarrollo guiado por especificaciones",
+    "developerName": "Codepso",
+    "category": "Productivity",
+    "capabilities": [
+      "Read",
+      "Write"
+    ]
+  }
+}

@@ -1,10 +1,10 @@
 # Requirements
 
-Lo que necesitas tener instalado para usar Codepso Compass en macOS o Windows. El [instalador](compass.md#instalar) los comprueba y te ofrece instalar los que falten. Para hacerlo a mano, ve solo a lo que te falte; después sigue con [Compass](compass.md).
+Lo que necesitas tener instalado para usar Itaka en macOS o Windows. El [instalador](itaka.md#instalar) los comprueba y te ofrece instalar los que falten. Para hacerlo a mano, ve solo a lo que te falte; después sigue con [Itaka](itaka.md).
 
 - [Git](#git) — obligatorio. Guarda el avance de tu trabajo. Cada proyecto debe ser un repositorio de git.
-- [Python 3.10 o posterior](#python) — obligatorio. Compass lo usa para crear y comprobar archivos.
-- [GitHub CLI](#github-cli) — obligatorio. Compass abre los pull requests con ella y comprueba si se fusionaron.
+- [Python 3.10 o posterior](#python) — obligatorio. Itaka lo usa para crear y comprobar archivos.
+- [GitHub CLI](#github-cli) — obligatorio. Itaka abre los pull requests con ella y comprueba si se fusionaron.
 
 ## Git
 
@@ -36,7 +36,7 @@ brew install git
 
 ### Configurar tu nombre
 
-Compass registra quién crea cada trabajo con el nombre que tienes en Git. Comprueba si ya está:
+Itaka registra quién crea cada trabajo con el nombre que tienes en Git. Comprueba si ya está:
 
 ```bash
 git config user.name
@@ -54,13 +54,13 @@ git config --global user.email "ana@example.com"
 
 ### Crear el repositorio del proyecto
 
-Compass trabaja en la carpeta que tiene `.git`, la raíz del repositorio. Si clonaste el proyecto, ya lo tienes. Si es un proyecto nuevo, créalo en su carpeta:
+Itaka trabaja en la carpeta que tiene `.git`, la raíz del repositorio. Si clonaste el proyecto, ya lo tienes. Si es un proyecto nuevo, créalo en su carpeta:
 
 ```bash
 git init
 ```
 
-El repositorio en GitHub puede crearse después. Mientras tanto, Compass guarda el avance con commits solo en tu equipo, sin push ni pull requests.
+El repositorio en GitHub puede crearse después. Mientras tanto, Itaka guarda el avance con commits solo en tu equipo, sin push ni pull requests.
 
 Cuando se cree el repositorio en GitHub, agrégalo como remoto:
 
@@ -68,7 +68,7 @@ Cuando se cree el repositorio en GitHub, agrégalo como remoto:
 git remote add origin <dirección del repositorio>
 ```
 
-En la siguiente phase, Compass te muestra los commits sin subir y te propone subirlos. Desde entonces trabaja con GitHub como siempre.
+En la siguiente phase, Itaka te muestra los commits sin subir y te propone subirlos. Desde entonces trabaja con GitHub como siempre.
 
 ## Python
 
@@ -108,7 +108,7 @@ brew install python
 
 ## GitHub CLI
 
-Es obligatoria, con la sesión iniciada. Si falta, Compass se detiene y te enlaza esta guía.
+Es obligatoria, con la sesión iniciada. Si falta, Itaka se detiene y te enlaza esta guía.
 
 ### Comprobar
 

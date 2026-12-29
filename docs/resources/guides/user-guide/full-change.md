@@ -2,18 +2,18 @@
 
 Un trabajo grande es un **change completo**: algo que necesita aclarar dudas, dividirse en partes o tomar decisiones antes de programar. Por ejemplo, un módulo de referidos, o un campo nuevo que obliga a cambiar la base de datos.
 
-Si el trabajo es pequeño y está claro, Compass te propone un [trabajo sencillo](quick-change.md).
+Si el trabajo es pequeño y está claro, Itaka te propone un [trabajo sencillo](quick-change.md).
 
 ## El camino completo
 
-El trabajo tiene 4 **phases**, y cada phase se divide en **stages**. Cada phase es una skill: la pides una vez y Compass recorre sus stages en orden.
+El trabajo tiene 4 **phases**, y cada phase se divide en **stages**. Cada phase es una skill: la pides una vez e Itaka recorre sus stages en orden.
 
 | Phase | Skill | Stages | Cuántas veces se hace |
 | --- | --- | --- | --- |
-| [1. Start](#1-start) | `/codepso:sdd-start` | Create → Discover → Releases | Una vez por change |
-| [2. Propose](#2-propose) | `/codepso:sdd-propose` | Specify → Design → Tasks | Una vez por release |
-| [3. Apply](#3-apply) | `/codepso:sdd-apply` | Implement → Verify | Una vez por release |
-| [4. Close](#4-close) | `/codepso:sdd-close` | Close release → Close change | Una vez por release y, al final, una por el change |
+| [1. Start](#1-start) | `/itaka:sdd-start` | Create → Discover → Releases | Una vez por change |
+| [2. Propose](#2-propose) | `/itaka:sdd-propose` | Specify → Design → Tasks | Una vez por release |
+| [3. Apply](#3-apply) | `/itaka:sdd-apply` | Implement → Verify | Una vez por release |
+| [4. Close](#4-close) | `/itaka:sdd-close` | Close release → Close change | Una vez por release y, al final, una por el change |
 
 Un change se divide en **releases**: partes que se pueden probar y publicar por separado. El change termina cuando todas sus releases están cerradas.
 
@@ -39,11 +39,11 @@ flowchart TD
     X --> K[("docs/knowledge/<br>y CHANGELOG.md")]
 ```
 
-Al terminar una phase, Compass te dice cuál sigue y espera a que la pidas. Si te detienes a la mitad, pide la misma phase otra vez: continúa en el stage donde quedó.
+Al terminar una phase, Itaka te dice cuál sigue y espera a que la pidas. Si te detienes a la mitad, pide la misma phase otra vez: continúa en el stage donde quedó.
 
 ## 1. Start
 
-Crea el change, aclara las dudas y lo divide en releases. Di «Tengo un nuevo requerimiento» o usa `/codepso:sdd-start`.
+Crea el change, aclara las dudas y lo divide en releases. Di «Tengo un nuevo requerimiento» o usa `/itaka:sdd-start`.
 
 ### Create
 
@@ -65,7 +65,7 @@ Crea el change, aclara las dudas y lo divide en releases. Di «Tengo un nuevo re
 
 ## 2. Propose
 
-Acuerda qué debe cumplir una release, cómo se hará y sus tareas. Todavía no se programa nada. Di «Prepara la release» o usa `/codepso:sdd-propose`.
+Acuerda qué debe cumplir una release, cómo se hará y sus tareas. Todavía no se programa nada. Di «Prepara la release» o usa `/itaka:sdd-propose`.
 
 ### Specify
 
@@ -87,7 +87,7 @@ Acuerda qué debe cumplir una release, cómo se hará y sus tareas. Todavía no 
 
 ## 3. Apply
 
-Programa lo aprobado y comprueba que cumple. Di «Implementa la release» o usa `/codepso:sdd-apply`.
+Programa lo aprobado y comprueba que cumple. Di «Implementa la release» o usa `/itaka:sdd-apply`.
 
 ### Implement
 
@@ -97,13 +97,13 @@ Programa lo aprobado y comprueba que cumple. Di «Implementa la release» o usa 
 
 ### Verify
 
-- **Qué hace:** comprueba cada criterio de Specify con el resultado real y lo muestra: `Cumple` o `No cumple`. Si hay un pull request, espera a que esté fusionado: pide `/codepso:sdd-apply` otra vez cuando lo esté.
-- **Qué apruebas:** nada. Si algo no se cumple, Compass te dice a qué stage volver: Implement, Tasks o Design, según la causa.
+- **Qué hace:** comprueba cada criterio de Specify con el resultado real y lo muestra: `Cumple` o `No cumple`. Si hay un pull request, espera a que esté fusionado: pide `/itaka:sdd-apply` otra vez cuando lo esté.
+- **Qué apruebas:** nada. Si algo no se cumple, Itaka te dice a qué stage volver: Implement, Tasks o Design, según la causa.
 - **Qué se guarda:** el estado de la release.
 
 ## 4. Close
 
-Guarda lo que sigue siendo útil y borra la planificación. Di «Cierra la release» o usa `/codepso:sdd-close`.
+Guarda lo que sigue siendo útil y borra la planificación. Di «Cierra la release» o usa `/itaka:sdd-close`.
 
 ### Close release
 
@@ -121,18 +121,18 @@ El [Quick start](../quick-start.md) muestra estas phases con un ejemplo.
 
 ## Las ramas y los pull requests
 
-Al empezar a programar, Compass pregunta si trabaja en una rama nueva o en la rama actual.
+Al empezar a programar, Itaka pregunta si trabaja en una rama nueva o en la rama actual.
 
-- **Rama nueva:** al terminar, Compass ofrece abrir un pull request. Verify empieza cuando el pull request está revisado y fusionado en la rama principal.
+- **Rama nueva:** al terminar, Itaka ofrece abrir un pull request. Verify empieza cuando el pull request está revisado y fusionado en la rama principal.
 - **Rama actual:** los commits quedan en la rama principal, y Verify empieza cuando están subidos.
 
 Los acuerdos de cada stage, como la especificación o las tareas, se guardan siempre con un commit en la rama principal.
 
-Si el repositorio todavía no está en GitHub, Compass no pregunta por la rama: mira [Trabajar antes de tener el repositorio en GitHub](no-remote.md).
+Si el repositorio todavía no está en GitHub, Itaka no pregunta por la rama: mira [Trabajar antes de tener el repositorio en GitHub](no-remote.md).
 
 ## Corregir algo ya aprobado
 
-Si cambias de idea sobre algo que ya aprobaste, dilo con tus palabras. Por ejemplo: «El archivo debe incluir los últimos dos años, no uno». Compass te hace una pregunta para confirmar el ajuste y lo aplica en todos los documentos que lo mencionan.
+Si cambias de idea sobre algo que ya aprobaste, dilo con tus palabras. Por ejemplo: «El archivo debe incluir los últimos dos años, no uno». Itaka te hace una pregunta para confirmar el ajuste y lo aplica en todos los documentos que lo mencionan.
 
 ## Qué queda al final
 
@@ -146,4 +146,4 @@ Lo demás queda en el historial de git.
 
 ## Si tienes que parar
 
-No pierdes nada: cada stage aprobado se guarda con su commit. Para retomar, escribe `/codepso:compass status`, que muestra en qué phase y stage está cada change, o `/codepso:compass next`, que propone el siguiente paso.
+No pierdes nada: cada stage aprobado se guarda con su commit. Para retomar, escribe `/itaka:go status`, que muestra en qué phase y stage está cada change, o `/itaka:go next`, que propone el siguiente paso.

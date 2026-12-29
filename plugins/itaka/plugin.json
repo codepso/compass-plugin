@@ -1,0 +1,24 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "itaka",
+  "version": "0.2.6",
+  "description": "Itaka, by Codepso: documentación OKF y desarrollo guiado por especificaciones.",
+  "author": {
+    "name": "Codepso"
+  },
+  "license": "MIT",
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Itaka",
+        "shortDescription": "Documentación OKF y desarrollo guiado por especificaciones",
+        "developerName": "Codepso",
+        "category": "Productivity",
+        "capabilities": [
+          "Read",
+          "Write"
+        ]
+      }
+    }
+  }
+}

@@ -1,12 +1,28 @@
 # Changelog
 
-Cambios de cada versión de Codepso Compass, de la más reciente a la más antigua.
+Cambios de cada versión de Itaka, de la más reciente a la más antigua.
+
+## 0.2.6 - 2026-12-29
+
+### Cambios que rompen
+
+- Codepso Compass se llama ahora **Itaka**. El autor sigue siendo Codepso.
+- Los comandos empiezan con `itaka:` en lugar de `codepso:`. `codepso:compass` se llama ahora `itaka:go`, con las mismas opciones; los demás conservan su nombre.
+- La carpeta de cada proyecto es `.itaka/` en lugar de `.codepso/`. Itaka no lee la anterior.
+- El plugin se instala como `itaka@codepso`, desde `codepso/itaka`. Es un plugin distinto: instalarlo no actualiza ni quita Compass. La guía [Itaka](docs/resources/guides/installation/itaka.md#si-tienes-compass) explica cómo hacer el cambio.
+
+Para pasar un proyecto que ya usa Compass:
+
+1. Cambia el nombre de la carpeta `.codepso/` a `.itaka/`.
+2. En `AGENTS.md` y, en un workspace, en `docs/catalog.md`, cambia `codepso-compass` por `itaka` en las marcas `BEGIN` y `END`.
+3. Ejecuta `/itaka:setup` en Claude o `$itaka:setup` en Codex, que actualiza las reglas y sus enlaces.
+4. Cambia las demás menciones a `.codepso/` y a los comandos `codepso:` en tus documentos.
 
 ## 0.2.5 - 2026-12-29
 
 ### Añadido
 
-- La guía [Compass](docs/resources/guides/installation/compass.md#desinstalar) explica cómo desinstalarlo con un solo comando, y es más corta: ya no incluye los pasos para instalar a mano.
+- La guía [Compass](docs/resources/guides/installation/itaka.md#desinstalar) explica cómo desinstalarlo con un solo comando, y es más corta: ya no incluye los pasos para instalar a mano.
 
 ### Corregido
 
@@ -22,7 +38,7 @@ Cambios de cada versión de Codepso Compass, de la más reciente a la más antig
 
 ### Añadido
 
-- Instalador para macOS y Windows: una sola línea en la terminal instala o actualiza Compass en Claude y en Codex, en macOS también con sus apps, y ofrece instalar los requisitos que falten. La guía [Compass](docs/resources/guides/installation/compass.md) explica cómo usarlo y cómo actualizar.
+- Instalador para macOS y Windows: una sola línea en la terminal instala o actualiza Compass en Claude y en Codex, en macOS también con sus apps, y ofrece instalar los requisitos que falten. La guía [Compass](docs/resources/guides/installation/itaka.md) explica cómo usarlo y cómo actualizar.
 - `.codepso/rules.md` empieza con el lineamiento principal de Compass: elegir siempre el camino más simple que cumpla el objetivo y sea seguro. Un proyecto ya configurado lo recibe al ejecutar otra vez `setup`.
 
 ### Corregido
@@ -39,6 +55,6 @@ Cambios de cada versión de Codepso Compass, de la más reciente a la más antig
 
 - Los enlaces del plugin a sus guías abren el repositorio público.
 - El ejemplo de workspace usa `github.com/<organización>/…` en lugar de una cuenta concreta.
-- Las [reglas de Compass](plugins/codepso/skills/setup/assets/compass-rules.md) piden preguntar, al plantear un trabajo nuevo y antes de investigar, si se prefiere trabajarlo con Compass o directamente. Compass propone un change o, si parece pequeño y claro, un quick-change. Los cambios mínimos se hacen sin preguntar. El bloque de Compass del `AGENTS.md` raíz lo recuerda, porque es lo primero que lee el agente.
+- Las [reglas de Compass](plugins/itaka/skills/setup/assets/itaka-rules.md) piden preguntar, al plantear un trabajo nuevo y antes de investigar, si se prefiere trabajarlo con Compass o directamente. Compass propone un change o, si parece pequeño y claro, un quick-change. Los cambios mínimos se hacen sin preguntar. El bloque de Compass del `AGENTS.md` raíz lo recuerda, porque es lo primero que lee el agente.
 - `setup` actualiza el bloque de Compass del `AGENTS.md` raíz si cambió la plantilla. Para recibir la regla nueva en un proyecto ya configurado, ejecuta otra vez `setup`. Si el proyecto no está en español, borra antes ese bloque, de `BEGIN:codepso-compass` a `END:codepso-compass`: `setup` lo escribe y lo traduce de nuevo.
 - `sdd-start` no vuelve a preguntar el tipo de change si el usuario ya lo eligió, salvo que eligiera un quick-change que no cumple sus reglas.

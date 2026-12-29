@@ -1,4 +1,4 @@
-"""Instala o actualiza Codepso Compass en Claude y Codex.
+"""Instala o actualiza Itaka en Claude y Codex.
 
 Lo ejecutan install.sh, en macOS, e install.ps1, en Windows, cuando los requisitos están listos. Se puede repetir:
 instala lo que falte y no cambia lo que ya está al día.
@@ -12,10 +12,10 @@ import subprocess
 import sys
 import tempfile
 
-PUBLIC = 'codepso/compass-plugin'
+PUBLIC = 'codepso/itaka'
 URL = f'https://github.com/{PUBLIC}.git'
-MARKETPLACE = 'codepso-compass'
-PLUGIN = f'codepso@{MARKETPLACE}'
+MARKETPLACE = 'codepso'
+PLUGIN = f'itaka@{MARKETPLACE}'
 GUIDES = f'https://github.com/{PUBLIC}/blob/main/docs/resources/guides'
 APPS = (Path('/Applications'), Path.home()/'Applications')
 CLAUDE_COPIES = Path.home()/'Library/Application Support/Claude/claude-code'
@@ -68,12 +68,12 @@ class Tool:
         """Version in the catalog that the tool has just downloaded."""
         _, folder = self.origin()
         try:
-            return json.loads((Path(folder)/'plugins/codepso/plugin.json').read_text(encoding='utf-8'))['version']
+            return json.loads((Path(folder)/'plugins/itaka/plugin.json').read_text(encoding='utf-8'))['version']
         except (OSError, TypeError, ValueError, KeyError) as error:
             raise InstallError('no se pudo leer la versión del catálogo descargado') from error
 
     def catalog(self):
-        """Add or refresh the public catalog; return its version of Compass."""
+        """Add or refresh the public catalog; return its version of Itaka."""
         if self.origin()[0] == URL:
             self.refresh()
         else:
@@ -81,15 +81,15 @@ class Tool:
         return self.latest()
 
     def install(self):
-        """Leave Compass in its latest public version; return what was done."""
+        """Leave Itaka in its latest public version; return what was done."""
         before = self.installed()
         latest = self.catalog()
         if before == latest:
-            return f'Compass {latest} ya estaba al día'
+            return f'Itaka {latest} ya estaba al día'
         self.update(before)
         if self.installed() != latest:
-            raise InstallError(f'Compass no quedó en la versión {latest}')
-        return f'Compass actualizado de {before} a {latest}' if before else f'Compass {latest} instalado'
+            raise InstallError(f'Itaka no quedó en la versión {latest}')
+        return f'Itaka actualizado de {before} a {latest}' if before else f'Itaka {latest} instalado'
 
 
 class Claude(Tool):
@@ -131,7 +131,7 @@ class Codex(Tool):
         # Sin consultar "plugin list": con la sesión iniciada busca en internet y puede no responder.
         latest = self.catalog()
         self.plugin('add', PLUGIN)
-        return f'Compass {latest} instalado'
+        return f'Itaka {latest} instalado'
 
 
 def find_claude():
@@ -158,14 +158,14 @@ def main():
         return 1
     failed = False
     for tool in tools:
-        print(f'{tool.name}: comprobando Compass…', flush=True)
+        print(f'{tool.name}: comprobando Itaka…', flush=True)
         try:
             print(f'{tool.name}: {tool.install()}.', flush=True)
         except InstallError as error:
             failed = True
             print(f'Error en {tool.name}: {error}', file=sys.stderr, flush=True)
     if failed:
-        print(f'La instalación no terminó. Corrige lo indicado y repite. Guía: {GUIDES}/installation/compass.md',
+        print(f'La instalación no terminó. Corrige lo indicado y repite. Guía: {GUIDES}/installation/itaka.md',
               file=sys.stderr)
         return 1
     print(f'\nListo. Cierra y vuelve a abrir Claude y Codex. Después, sigue con Quick start: {GUIDES}/quick-start.md')

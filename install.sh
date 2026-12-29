@@ -1,10 +1,10 @@
 #!/bin/sh
-# Instala o actualiza Codepso Compass en Claude y Codex, en macOS:
-#   curl -fsSL https://raw.githubusercontent.com/codepso/compass-plugin/main/install.sh | sh
+# Instala o actualiza Itaka en Claude y Codex, en macOS:
+#   curl -fsSL https://raw.githubusercontent.com/codepso/itaka/main/install.sh | sh
 # Comprueba los requisitos, pregunta antes de instalar lo que falte y ejecuta install.py.
 
-BASE=https://raw.githubusercontent.com/codepso/compass-plugin/main
-GUIDE=https://github.com/codepso/compass-plugin/blob/main/docs/resources/guides/installation/requirements.md
+BASE=https://raw.githubusercontent.com/codepso/itaka/main
+GUIDE=https://github.com/codepso/itaka/blob/main/docs/resources/guides/installation/requirements.md
 
 fail() {
     printf 'Error: %s\n' "$1" >&2
@@ -52,7 +52,7 @@ names() {
 }
 
 install_missing() {
-    echo 'Compass necesita estos programas, que faltan o son antiguos:'
+    echo 'Itaka necesita estos programas, que faltan o son antiguos:'
     names
     command -v brew >/dev/null 2>&1 || fail "instálalos con la guía y repite: $GUIDE"
     echo "Se instalarán con: brew install $missing"
@@ -68,7 +68,7 @@ Abre otra terminal y repite. Guía: $GUIDE"
 
 start_session() {
     gh auth token >/dev/null 2>&1 && return
-    echo 'GitHub CLI no tiene una sesión iniciada, y Compass la necesita.'
+    echo 'GitHub CLI no tiene una sesión iniciada, e Itaka la necesita.'
     if ask '¿La inicias ahora en el navegador?'; then
         gh auth login --hostname github.com --git-protocol https --web </dev/tty
     fi

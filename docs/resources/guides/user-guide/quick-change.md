@@ -4,7 +4,7 @@ Un trabajo sencillo es un **quick-change**: un change que se acuerda en un solo 
 
 ## Cuándo es sencillo
 
-Al contar tu idea, Compass revisa cuatro condiciones en el código. Si se cumplen todas, te propone un quick-change:
+Al contar tu idea, Itaka revisa cuatro condiciones en el código. Si se cumplen todas, te propone un quick-change:
 
 | Condición | Qué significa |
 | --- | --- |
@@ -13,7 +13,7 @@ Al contar tu idea, Compass revisa cuatro condiciones en el código. Si se cumple
 | Está claro | No queda ninguna decisión pendiente. |
 | No es delicado | No cambia la base de datos, los permisos, los pagos, los servicios externos ni la infraestructura. |
 
-Compass te muestra en qué se basa, como «Nadie más usa este campo». Si no puede comprobar una condición, la cuenta como no cumplida. Tú decides el tipo.
+Itaka te muestra en qué se basa, como «Nadie más usa este campo». Si no puede comprobar una condición, la cuenta como no cumplida. Tú decides el tipo.
 
 Por ejemplo:
 
@@ -30,10 +30,10 @@ Cada **phase** es una skill y tiene sus **stages**:
 
 | Phase | Skill | Stages |
 | --- | --- | --- |
-| [1. Start](#1-start) | `/codepso:sdd-start` | Create |
-| [2. Propose](#2-propose) | `/codepso:sdd-propose` | Plan |
-| [3. Apply](#3-apply) | `/codepso:sdd-apply` | Implement → Verify |
-| [4. Close](#4-close) | `/codepso:sdd-close` | Close change |
+| [1. Start](#1-start) | `/itaka:sdd-start` | Create |
+| [2. Propose](#2-propose) | `/itaka:sdd-propose` | Plan |
+| [3. Apply](#3-apply) | `/itaka:sdd-apply` | Implement → Verify |
+| [4. Close](#4-close) | `/itaka:sdd-close` | Close change |
 
 ```mermaid
 flowchart LR
@@ -46,11 +46,11 @@ flowchart LR
     C -. "Deja de ser sencillo" .-> F["Pasar a trabajo grande"]
 ```
 
-Después de Create, Compass sigue directo con Plan. En las demás phases, te dice cuál sigue y espera a que la pidas.
+Después de Create, Itaka sigue directo con Plan. En las demás phases, te dice cuál sigue y espera a que la pidas.
 
 ## 1. Start
 
-Crea el change. Di «Tengo un nuevo requerimiento» o usa `/codepso:sdd-start`.
+Crea el change. Di «Tengo un nuevo requerimiento» o usa `/itaka:sdd-start`.
 
 ### Create
 
@@ -60,7 +60,7 @@ Crea el change. Di «Tengo un nuevo requerimiento» o usa `/codepso:sdd-start`.
 
 ## 2. Propose
 
-Acuerda el trabajo en un solo plan. Empieza sola después de Create. Para retomarla, usa `/codepso:sdd-propose`.
+Acuerda el trabajo en un solo plan. Empieza sola después de Create. Para retomarla, usa `/itaka:sdd-propose`.
 
 ### Plan
 
@@ -70,7 +70,7 @@ Acuerda el trabajo en un solo plan. Empieza sola después de Create. Para retoma
 
 ## 3. Apply
 
-Programa el plan y comprueba que cumple. Di «Implementa el change» o usa `/codepso:sdd-apply`.
+Programa el plan y comprueba que cumple. Di «Implementa el change» o usa `/itaka:sdd-apply`.
 
 ### Implement
 
@@ -80,13 +80,13 @@ Programa el plan y comprueba que cumple. Di «Implementa el change» o usa `/cod
 
 ### Verify
 
-- **Qué hace:** comprueba cada punto del plan con el resultado real y lo muestra: `Cumple` o `No cumple`. Si hay un pull request, espera a que esté fusionado: pide `/codepso:sdd-apply` otra vez cuando lo esté.
+- **Qué hace:** comprueba cada punto del plan con el resultado real y lo muestra: `Cumple` o `No cumple`. Si hay un pull request, espera a que esté fusionado: pide `/itaka:sdd-apply` otra vez cuando lo esté.
 - **Qué apruebas:** nada. Si algo no se cumple, se corrige en Implement.
 - **Qué se guarda:** el estado del change.
 
 ## 4. Close
 
-Documenta el resultado y borra la planificación. Di «Cierra el change» o usa `/codepso:sdd-close`.
+Documenta el resultado y borra la planificación. Di «Cierra el change» o usa `/itaka:sdd-close`.
 
 ### Close change
 
@@ -96,10 +96,10 @@ Documenta el resultado y borra la planificación. Di «Cierra el change» o usa 
 
 ## Cuando deja de ser sencillo
 
-Si a mitad del trabajo una de las cuatro condiciones deja de cumplirse, Compass se detiene antes de hacer ese cambio, te explica cuál y te da dos opciones:
+Si a mitad del trabajo una de las cuatro condiciones deja de cumplirse, Itaka se detiene antes de hacer ese cambio, te explica cuál y te da dos opciones:
 
 - **Pasarlo a trabajo grande.** El plan y lo que ya se programó se conservan, y el trabajo sigue desde Discover. También puedes pedirlo en cualquier momento: «Pasa este quick-change a completo».
-- **Dejar fuera lo que lo complica.** Compass quita esa parte del plan, anota que se deja para después y te pide aprobar el plan corregido. Sigue siendo un quick-change.
+- **Dejar fuera lo que lo complica.** Itaka quita esa parte del plan, anota que se deja para después y te pide aprobar el plan corregido. Sigue siendo un quick-change.
 
 Un trabajo grande no se puede convertir en sencillo.
 

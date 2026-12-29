@@ -1,11 +1,11 @@
-# Instala o actualiza Codepso Compass en Claude y Codex, en Windows:
-#   irm https://raw.githubusercontent.com/codepso/compass-plugin/main/install.ps1 | iex
+# Instala o actualiza Itaka en Claude y Codex, en Windows:
+#   irm https://raw.githubusercontent.com/codepso/itaka/main/install.ps1 | iex
 # Comprueba los requisitos, pregunta antes de instalar lo que falte y ejecuta install.py.
 # No usa exit: cerraría la ventana de quien pega la línea.
 
-function Install-Compass {
-    $base = 'https://raw.githubusercontent.com/codepso/compass-plugin/main'
-    $guide = 'https://github.com/codepso/compass-plugin/blob/main/docs/resources/guides/installation/requirements.md'
+function Install-Itaka {
+    $base = 'https://raw.githubusercontent.com/codepso/itaka/main'
+    $guide = 'https://github.com/codepso/itaka/blob/main/docs/resources/guides/installation/requirements.md'
     $packages = [ordered]@{ 'Git' = 'Git.Git'; 'Python 3.10 o posterior' = 'Python.Python.3.12'; 'GitHub CLI' = 'GitHub.cli' }
 
     function Find-Missing {
@@ -27,7 +27,7 @@ function Install-Compass {
 
     $missing = @(Find-Missing)
     if ($missing) {
-        Write-Host 'Compass necesita estos programas, que faltan o son antiguos:'
+        Write-Host 'Itaka necesita estos programas, que faltan o son antiguos:'
         $missing | ForEach-Object { Write-Host "- $_" }
         if (-not (Get-Command winget -ErrorAction SilentlyContinue)) {
             Write-Host "Error: instálalos con la guía y repite: $guide"
@@ -47,7 +47,7 @@ function Install-Compass {
     }
 
     if (-not (Test-Session)) {
-        Write-Host 'GitHub CLI no tiene una sesión iniciada, y Compass la necesita.'
+        Write-Host 'GitHub CLI no tiene una sesión iniciada, e Itaka la necesita.'
         if ((Read-Host '¿La inicias ahora en el navegador? (s/n)') -match '^(s|si|sí)$') {
             gh auth login --hostname github.com --git-protocol https --web | Out-Host
         }
@@ -57,7 +57,7 @@ function Install-Compass {
         }
     }
 
-    $file = Join-Path ([IO.Path]::GetTempPath()) "compass-$([guid]::NewGuid()).py"
+    $file = Join-Path ([IO.Path]::GetTempPath()) "itaka-$([guid]::NewGuid()).py"
     try {
         Invoke-WebRequest "$base/install.py" -OutFile $file -UseBasicParsing -ErrorAction Stop
         python -I $file
@@ -69,4 +69,4 @@ function Install-Compass {
 }
 
 # Todo se ejecuta aquí, al final: una descarga cortada no hace nada.
-Install-Compass
+Install-Itaka
