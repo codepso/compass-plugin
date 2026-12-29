@@ -16,7 +16,7 @@ compatibility: Requiere Python 3.10 o posterior, git y GitHub CLI.
 
 Requiere un proyecto objetivo. La existencia de una configuración válida activa Compass en el proyecto; no preguntes qué activar.
 
-- La raíz del proyecto es la raíz de su repositorio de git, la carpeta que tiene `.git`. Usa la que indique el usuario o, si no indica ninguna, la del repositorio del directorio de sesión. El script comprueba que lo sea y que haya git y GitHub CLI.
+- La raíz del proyecto es la raíz de su repositorio de git, la carpeta que tiene `.git`. Usa la que indique el usuario o, si no indica ninguna, la del repositorio del directorio de sesión o, si no está en un repositorio, ese directorio. El script comprueba que lo sea y que haya git y GitHub CLI.
 - Si Python 3.10 o posterior no está disponible, informa y detente: «Codepso Compass necesita Python 3.10 o posterior. Consulta cómo instalarlo en la guía [Requirements](https://github.com/codepso/compass-plugin/blob/main/docs/resources/guides/installation/requirements.md).»
 
 ## Pasos
@@ -28,7 +28,9 @@ Requiere un proyecto objetivo. La existencia de una configuración válida activ
    python3 <carpeta de esta skill>/scripts/setup.py --root <proyecto> --language <código> --check
    ```
 
-   Si el script informa un error, explícalo y detente. No reemplaces `.codepso/config.yaml` ni busques otra raíz para eludirlo.
+   Si el script informa que el proyecto no es un repositorio de git, pregunta solo esto y espera la respuesta: «La carpeta `<proyecto>` todavía no es un repositorio de Git, y Compass lo necesita. ¿Lo creo con `git init` y continúo? No sube nada a GitHub.» Si acepta, ejecuta `git -C <proyecto> init` y repite la comprobación. Si no, detente.
+
+   Si el script informa otro error, explícalo y detente. No reemplaces `.codepso/config.yaml` ni busques otra raíz para eludirlo.
 
    Si el proyecto tiene `.codepso/workspace.yml`, es un workspace. Comprueba también ese archivo con el script `catalog.py` de la skill `okf-create`, que no escribe nada. Si informa un error, explícalo y detente: Compass no crea ni corrige `workspace.yml`, que pertenece a Codepso CLI o al usuario. Si `okf-create` no está disponible, omite esta comprobación: `okf-create` la hace antes de escribir.
 

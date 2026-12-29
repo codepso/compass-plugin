@@ -6,7 +6,7 @@ Compass se configura una sola vez por proyecto. Después de eso, cualquier perso
 
 - [Compass instalado](../installation/compass.md) en Claude Code o Codex.
 - Git, Python 3.10 o posterior y GitHub CLI con la sesión iniciada. La guía [Requirements](../installation/requirements.md) explica cómo comprobar e instalar cada uno.
-- Un proyecto que sea un repositorio de git. Si todavía no lo es, ejecuta `git init` en su carpeta. No hace falta que ya esté en GitHub: mira [Trabajar antes de tener el repositorio en GitHub](no-remote.md).
+- Un proyecto que sea un repositorio de git. Si todavía no lo es, Compass te ofrece crearlo al configurarlo. No hace falta que ya esté en GitHub: mira [Trabajar antes de tener el repositorio en GitHub](no-remote.md).
 
 ## Un repositorio, un proyecto
 

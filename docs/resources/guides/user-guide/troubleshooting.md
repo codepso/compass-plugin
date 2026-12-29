@@ -17,7 +17,7 @@ Después de resolverlo, vuelve a pedir el mismo paso.
 
 | Mensaje | Qué hacer |
 | --- | --- |
-| `Este proyecto no es un repositorio de git.` | Ejecuta `git init` en la carpeta del proyecto. |
+| `Este proyecto no es un repositorio de git.` | Ejecuta `git init` en la carpeta del proyecto. Al configurar Compass, `setup` te ofrece hacerlo. |
 | `La carpeta del proyecto debe ser la raíz de su repositorio` | Configura Compass en la carpeta que tiene `.git`. Compass trabaja un proyecto por repositorio: lo explica [Preparar un proyecto](setup.md#un-repositorio-un-proyecto). |
 | `Por ahora, Compass solo admite repositorios en GitHub.` | El remoto `origin` apunta a otro servidor, o el repositorio tiene remotos pero ninguno se llama `origin`. Usa un repositorio de GitHub como `origin`. |
 

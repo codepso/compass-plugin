@@ -2,6 +2,12 @@
 
 Cambios de cada versión de Codepso Compass, de la más reciente a la más antigua.
 
+## 0.2.4 - 2026-12-29
+
+### Cambiado
+
+- Si la carpeta del proyecto todavía no es un repositorio de Git, `setup` ofrece crearlo con `git init` y continúa, en lugar de detenerse.
+
 ## 0.2.3 - 2026-12-28
 
 ### Añadido
