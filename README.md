@@ -20,12 +20,12 @@ irm https://raw.githubusercontent.com/codepso/compass-plugin/main/install.ps1 | 
 
 Instala Compass en Claude y en Codex, los que tengas, y pregunta antes de instalar los [requisitos](docs/resources/guides/installation/requirements.md) que falten. La misma línea sirve para actualizar.
 
-Para instalarlo a mano, sigue la guía [Compass](docs/resources/guides/installation/compass.md).
+Para comprobarlo o desinstalarlo, sigue la guía [Compass](docs/resources/guides/installation/compass.md).
 
 ## Guías
 
 1. [Requirements](docs/resources/guides/installation/requirements.md) — lo que necesitas tener instalado.
-2. [Compass](docs/resources/guides/installation/compass.md) — cómo instalar Compass en Claude Code o Codex.
+2. [Compass](docs/resources/guides/installation/compass.md) — cómo instalar, actualizar y desinstalar Compass.
 3. [Quick start](docs/resources/guides/quick-start.md) — tu primer trabajo con Compass, paso a paso.
 4. [Guía de uso](docs/resources/guides/user-guide/index.md) — todo lo necesario para trabajar con Compass, paso a paso y con diagramas.
 

@@ -26,7 +26,7 @@ class InstallError(Exception):
     pass
 
 
-def run(*args):
+def run(*args, wait=300):
     """Output of a command, run in an empty folder.
 
     Claude reads and changes the .claude/ of the current folder as a project:
@@ -36,8 +36,10 @@ def run(*args):
         with tempfile.TemporaryDirectory() as folder:
             result = subprocess.run([str(a) for a in args], cwd=folder, stdin=subprocess.DEVNULL,
                                     capture_output=True, text=True, encoding='utf-8', errors='replace',
-                                    timeout=300, env={**os.environ, 'GIT_TERMINAL_PROMPT': '0'})
-    except (OSError, subprocess.TimeoutExpired) as error:
+                                    timeout=wait, env={**os.environ, 'GIT_TERMINAL_PROMPT': '0'})
+    except subprocess.TimeoutExpired as error:
+        raise InstallError(f'no respondió en {wait} segundos') from error
+    except OSError as error:
         raise InstallError(str(error)) from error
     if result.returncode:
         detail = result.stderr.strip() or result.stdout.strip() or f'falló {" ".join(map(str, args))}'
@@ -48,17 +50,19 @@ def run(*args):
 class Tool:
     """Shared procedure; each subclass knows the commands of its tool."""
 
+    wait = 300
+
     def __init__(self, command):
         self.command = command
 
     def read(self, *args):
         try:
-            return json.loads(run(self.command, 'plugin', *args, '--json'))
+            return json.loads(run(self.command, 'plugin', *args, '--json', wait=self.wait))
         except ValueError as error:
             raise InstallError(f'no se pudo leer la respuesta de {self.name}; actualízalo y repite') from error
 
     def plugin(self, *args):
-        return run(self.command, 'plugin', *args)
+        return run(self.command, 'plugin', *args, wait=self.wait)
 
     def latest(self):
         """Version in the catalog that the tool has just downloaded."""
@@ -68,14 +72,18 @@ class Tool:
         except (OSError, TypeError, ValueError, KeyError) as error:
             raise InstallError('no se pudo leer la versión del catálogo descargado') from error
 
-    def install(self):
-        """Leave Compass in its latest public version; return what was done."""
-        before = self.installed()
+    def catalog(self):
+        """Add or refresh the public catalog; return its version of Compass."""
         if self.origin()[0] == URL:
             self.refresh()
         else:
             self.plugin('marketplace', 'add', URL)
-        latest = self.latest()
+        return self.latest()
+
+    def install(self):
+        """Leave Compass in its latest public version; return what was done."""
+        before = self.installed()
+        latest = self.catalog()
         if before == latest:
             return f'Compass {latest} ya estaba al día'
         self.update(before)
@@ -108,6 +116,7 @@ class Claude(Tool):
 
 class Codex(Tool):
     name = 'Codex'
+    wait = 30
 
     def origin(self):
         for entry in self.read('marketplace', 'list').get('marketplaces', []):
@@ -115,17 +124,14 @@ class Codex(Tool):
                 return (entry.get('marketplaceSource') or {}).get('source'), entry.get('root')
         return None, None
 
-    def installed(self):
-        for entry in self.read('list').get('installed', []):
-            if entry.get('pluginId') == PLUGIN:
-                return entry.get('version')
-        return None
-
     def refresh(self):
         self.plugin('marketplace', 'upgrade', MARKETPLACE)
 
-    def update(self, before):
+    def install(self):
+        # Sin consultar "plugin list": con la sesión iniciada busca en internet y puede no responder.
+        latest = self.catalog()
         self.plugin('add', PLUGIN)
+        return f'Compass {latest} instalado'
 
 
 def find_claude():

@@ -2,6 +2,16 @@
 
 Cambios de cada versión de Codepso Compass, de la más reciente a la más antigua.
 
+## 0.2.5 - 2026-12-29
+
+### Añadido
+
+- La guía [Compass](docs/resources/guides/installation/compass.md#desinstalar) explica cómo desinstalarlo con un solo comando, y es más corta: ya no incluye los pasos para instalar a mano.
+
+### Corregido
+
+- El instalador ya no se queda esperando en Codex: instala Compass sin pedirle antes su lista de plugins. Si Codex no responde en 30 segundos, muestra un error.
+
 ## 0.2.4 - 2026-12-29
 
 ### Cambiado

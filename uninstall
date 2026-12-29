@@ -1,0 +1,2 @@
+# Quita Codepso Compass de Claude y de Codex. Sirve en macOS (sh) y en Windows (PowerShell).
+claude plugin marketplace remove codepso-compass; codex plugin remove codepso@codepso-compass; codex plugin marketplace remove codepso-compass
