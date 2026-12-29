@@ -2,6 +2,12 @@
 
 Cambios de cada versión de Itaka, de la más reciente a la más antigua.
 
+## 0.2.8 - 2026-12-29
+
+### Cambiado
+
+- Las [reglas de Itaka](plugins/itaka/skills/setup/assets/itaka-rules.md) piden no descargar, publicar ni cambiar nada que el usuario no haya pedido, y aclaran que la regla de descargas vale para imágenes de Docker, dependencias y herramientas. Un proyecto ya configurado las recibe al ejecutar otra vez `setup`.
+
 ## 0.2.7 - 2026-12-29
 
 ### Cambiado

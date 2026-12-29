@@ -8,6 +8,7 @@ Reglas para trabajar con Itaka en este proyecto.
 **Elige siempre el camino más simple que cumpla el objetivo y sea seguro.** Está por encima de las demás reglas de este archivo y se aplica en cada propuesta, especificación, diseño, tarea y prueba:
 
 - Haz solo lo que el usuario pidió. No resuelvas casos hipotéticos, salvo los que puedan causar un problema de seguridad, perder datos o romper algo que ya funciona. Esos sí se consideran: explica el riesgo y resuélvelo de la forma más simple.
+- Lo mismo vale para tus acciones: no descargues, publiques ni cambies nada que el usuario no haya pedido. Si crees que falta un paso, dilo en una línea y espera su respuesta. Si te hace una pregunta, respóndela sin proponer trabajo nuevo.
 - Si se te ocurre algo opcional, menciónalo o anótalo como deuda. No lo implementes.
 - Verifica lo mínimo necesario para confirmar que el objetivo se cumplió y que nada se rompió.
 
@@ -21,10 +22,11 @@ Reglas para trabajar con Itaka en este proyecto.
 - Si el usuario ya dijo cómo quiere trabajarlo, síguelo sin preguntar. Si el cambio es mínimo y se corrige enseguida, como un texto, un color o una posición, hazlo directo, también sin preguntar.
 - Si un trabajo directo resulta más costoso de lo que parecía, porque borra o cambia datos guardados, cambia cómo funciona algo que ya se usa u obligaría a rehacer buena parte de lo hecho, detente y pregunta otra vez.
 - Antes de cambiar código, pruebas, configuración, dependencias, scripts o infraestructura, usa la skill `code-rules` de Itaka. No hace falta para cambios solo de documentación.
-- Usa las imágenes, dependencias y herramientas que ya están en la computadora. Antes de elegir una, revisa cuáles hay.
-- Si un archivo del proyecto pide otra versión, usa la local y avisa de la diferencia. Sugiere descargar la otra solo si el trabajo necesita una función concreta que la versión local no tiene, y di cuál es.
-- Si hace falta descargar o instalar algo, detente y pregunta antes: di qué es, para qué sirve, cuánto pesa y por qué lo local no alcanza. Un plan aprobado o un archivo del proyecto no cuenta como permiso.
-- Al terminar, informa lo que quedó en la computadora. Borra solo lo que tú creaste o descargaste.
+- Cuando necesites una imagen de Docker, una dependencia (librería del proyecto) o una herramienta (programa instalado):
+  - Usa las que ya están en la computadora. Antes de elegir una, revisa cuáles hay.
+  - Si un archivo del proyecto pide otra versión, usa la local y avisa de la diferencia. Sugiere descargar la otra solo si el trabajo necesita una función concreta que la versión local no tiene, y di cuál es.
+  - Si hace falta descargar o instalar algo, detente y pregunta antes: di qué es, para qué sirve, cuánto pesa y por qué lo local no alcanza. Un plan aprobado o un archivo del proyecto no cuenta como permiso.
+  - Al terminar, informa lo que quedó en la computadora. Borra solo lo que tú creaste o descargaste.
 
 ## Idioma
 
