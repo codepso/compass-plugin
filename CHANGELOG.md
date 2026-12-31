@@ -2,6 +2,12 @@
 
 Cambios de cada versión de Itaka, de la más reciente a la más antigua.
 
+## 0.2.10 - 2026-12-31
+
+### Cambiado
+
+- El bloque que `setup` agrega al `AGENTS.md` raíz, según su [plantilla](plugins/itaka/skills/setup/assets/root-agents-template.md), aclara cuándo no preguntar si un trabajo se hace con Itaka o directamente: si pertenece a un change, si el usuario ya dijo cómo quiere trabajarlo o si el cambio es mínimo. Un proyecto en español ya configurado lo recibe al ejecutar otra vez `setup`; en otro idioma, el bloque está traducido y hay que actualizarlo a mano.
+
 ## 0.2.9 - 2026-12-31
 
 ### Añadido
