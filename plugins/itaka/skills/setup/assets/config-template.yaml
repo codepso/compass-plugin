@@ -2,3 +2,4 @@ schema_version: 1
 language:
   default: <idioma>
   changes: <idioma>
+  code: <idioma>

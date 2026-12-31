@@ -30,6 +30,7 @@ Lee: `docs/rules.md` y las instrucciones del proyecto que regulen el área del c
 - Sigue la organización, las convenciones y la dirección de dependencias que ya tiene el proyecto.
 - No copies lógica. Si la misma lógica aparece en más de un lugar, extráela a una única función en el módulo responsable, migra todos sus usos en el mismo cambio y añade una prueba directa.
 - Usa nombres explícitos, flujo directo y funciones con una sola responsabilidad. No introduzcas abstracciones, capas de configuración ni frameworks propios cuando baste una función.
+- Elige el idioma de los nombres, los comentarios y los textos según [Language](../../knowledge/framework/language.md).
 - Usa los comentarios para explicar razones o restricciones no evidentes, no lo que el código ya dice.
 - Al mover o eliminar código, actualiza todos sus usos y pruebas en el mismo cambio. Conserva alias de compatibilidad solo si la política de compatibilidad del proyecto lo exige.
 - No cambies de paso un componente compartido y estable, como la autenticación, las credenciales, las cachés o los contratos públicos. Si el cambio es imprescindible, explica antes por qué, acótalo y añade pruebas de regresión. No crees mecanismos paralelos.

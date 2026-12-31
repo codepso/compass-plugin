@@ -24,7 +24,7 @@ Un [workspace](workspace.md) cumple la misma regla: el workspace y cada uno de s
 
 Abre el proyecto y escribe `/itaka:setup`. También puedes decir «Configura Itaka en este proyecto».
 
-1. Itaka te pregunta en qué idioma escribirá, si no lo deduce del proyecto.
+1. Itaka te pregunta en qué idioma escribirá y en cuál irán los nombres en el código, si no lo deduce del proyecto.
 2. Te dice qué va a agregar y pide tu aprobación.
 3. Con tu aprobación, crea la configuración y las reglas para el agente.
 
@@ -32,7 +32,7 @@ Tu código no cambia. Lo que se crea o se modifica es esto:
 
 | Archivo | Para qué sirve |
 | --- | --- |
-| `.itaka/config.yaml` | Activa Itaka en el proyecto y guarda el idioma. Lo explica [Los archivos de configuración](configuration.md). |
+| `.itaka/config.yaml` | Activa Itaka en el proyecto y guarda los idiomas. Lo explica [Los archivos de configuración](configuration.md). |
 | `docs/rules.md` | Las reglas del proyecto. Puedes cambiarlas, y se aplican con o sin Itaka. |
 | `.itaka/rules.md` | Las reglas de Itaka. No lo edites: Setup lo reemplaza. |
 | `AGENTS.md` y `CLAUDE.md` de la raíz | Solo se les agrega el enlace a esas reglas. El resto de su contenido no cambia. |

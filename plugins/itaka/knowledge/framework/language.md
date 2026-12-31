@@ -10,20 +10,26 @@ Idioma del contenido que Itaka escribe en un proyecto.
 language:
   default: en
   changes: es
+  code: en
 ```
 
 | Clave | Se aplica a | Sin la clave |
 | --- | --- | --- |
 | `default` | Todo, salvo lo que tenga su propia clave | `es` |
 | `changes` | Todo lo que está en `docs/changes/` | El de `default` |
+| `code` | Los [nombres en el código](#nombres-en-el-código) | El de `default` |
 
 ## Qué se escribe en ese idioma
 
-Todo lo que Itaka crea o agrega en el proyecto: documentos, plantillas, instrucciones de `AGENTS.md`, agentes, skills, comentarios y textos del código. El código y sus comentarios usan siempre `default`, aunque la tarea venga de un change. Los nombres de carpetas y archivos también, y los títulos que salen de ellos los siguen: con `default: en` y `changes: es`, la release `01-accept-card-payments/` se titula `# Accept card payments`, aunque su contenido esté en español. Si las instrucciones del proyecto piden otro idioma para algo concreto, como el texto visible para sus usuarios, síguelas.
+Todo lo que Itaka crea o agrega en el proyecto: documentos, plantillas, instrucciones de `AGENTS.md`, agentes, skills, y los comentarios y textos del código. Los comentarios y textos del código usan siempre `default`, aunque la tarea venga de un change. Los nombres de carpetas y archivos de la documentación también, y los títulos que salen de ellos los siguen: con `default: en` y `changes: es`, la release `01-accept-card-payments/` se titula `# Accept card payments`, aunque su contenido esté en español. Si las instrucciones del proyecto piden otro idioma para algo concreto, como el texto visible para sus usuarios, síguelas.
 
 `.itaka/rules.md` es de Itaka y va siempre en español: Setup lo mantiene igual al del plugin.
 
 La conversación sigue en el idioma del usuario.
+
+## Nombres en el código
+
+Los nombres en el código, como los de componentes, funciones, variables y archivos de código, van en el idioma de `language.code`. Sin `code`, usa `default`. No renombres lo que ya existe, salvo que el usuario lo pida.
 
 ## Cómo traducir
 

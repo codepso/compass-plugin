@@ -30,7 +30,8 @@ Reglas para trabajar con Itaka en este proyecto.
 
 ## Idioma
 
-- Escribe el contenido del proyecto en el idioma de `language.default` en `.itaka/config.yaml`, y el de `docs/changes/` en el de `language.changes`. Sin `changes`, usa `default`; sin `language`, español. El código y sus comentarios usan siempre `default`.
+- Escribe el contenido del proyecto en el idioma de `language.default` en `.itaka/config.yaml`, y el de `docs/changes/` en el de `language.changes`. Sin `changes`, usa `default`; sin `language`, español. Los comentarios y textos del código usan siempre `default`.
+- Escribe los nombres en el código, como los de componentes, funciones, variables y archivos de código, en el idioma de `language.code`. Sin `code`, usa `default`. No renombres lo que ya existe, salvo que el usuario lo pida.
 
 ## Documentos
 

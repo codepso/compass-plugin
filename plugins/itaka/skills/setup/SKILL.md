@@ -22,10 +22,12 @@ Requiere un proyecto objetivo. La existencia de una configuración válida activ
 ## Pasos
 
 1. Determina el idioma del proyecto, como código (`es`, `en`, `pt`): el que indique el usuario; si no, `language.default` de `.itaka/config.yaml`; si no, el que exijan las instrucciones del proyecto o el de su documentación. Si no está claro, pregunta. Para `docs/changes/` se usa el mismo idioma, salvo que el usuario pida otro.
+
+   Determina también el idioma de los nombres en el código, como los de componentes, funciones y variables: el que indique el usuario; si no, `language.code` de `.itaka/config.yaml`; si no, el que exijan las instrucciones del proyecto o el que ya usan los nombres de su código; si no hay código, `en`. Si el código mezcla idiomas, pregunta cuál usar.
 2. Comprueba qué falta con el comando siguiente, que no escribe nada. Agrega `--changes-language <código>` solo si el usuario pidió otro idioma para `docs/changes/`.
 
    ```sh
-   python3 <carpeta de esta skill>/scripts/setup.py --root <proyecto> --language <código> --check
+   python3 <carpeta de esta skill>/scripts/setup.py --root <proyecto> --language <código> --code-language <código> --check
    ```
 
    Si el script informa que el proyecto no es un repositorio de git, pregunta solo esto y espera la respuesta: «La carpeta `<proyecto>` todavía no es un repositorio de Git, e Itaka lo necesita. ¿Lo creo con `git init` y continúo? No sube nada a GitHub.» Si acepta, ejecuta `git -C <proyecto> init` y repite la comprobación. Si no, detente.
@@ -38,7 +40,7 @@ Requiere un proyecto objetivo. La existencia de una configuración válida activ
    python3 <carpeta de esta skill>/../okf-create/scripts/catalog.py --root <proyecto> --check
    ```
 3. Si el script informa cambios pendientes o una propuesta, haz una sola pregunta y espera la respuesta. Usa este texto y nombra solo lo que vas a crear o cambiar: «Voy a crear las reglas del proyecto en `docs/rules.md` y las de Itaka en `.itaka/rules.md`, y a enlazarlas desde `AGENTS.md` y `CLAUDE.md`. El resto de tus archivos no cambia. ¿Continúo?»
-   - Si cambia `.itaka/config.yaml`, agrega antes de «¿Continúo?»: «Itaka escribirá en <idioma>, también en `docs/changes/`. Puedes cambiarlo después en `.itaka/config.yaml`.» Si los changes van en otro idioma, nombra cada uno: «Itaka escribirá en <idioma> y los changes de `docs/changes/` en <idioma de changes>.»
+   - Si cambia `.itaka/config.yaml`, agrega antes de «¿Continúo?»: «Itaka escribirá en <idioma>, también en `docs/changes/`, y los nombres en el código, como componentes y variables, irán en <idioma de code>. Puedes cambiarlo después en `.itaka/config.yaml`.» Si los changes van en otro idioma, nombra cada uno: «Itaka escribirá en <idioma> los changes de `docs/changes/` en <idioma de changes> y los nombres en el código en <idioma de code>.»
    - Si el script muestra `propuesta: docs/knowledge/ tiene documentación propia`, agrega antes de «¿Continúo?»: «`docs/knowledge/` ya tiene su propia organización (<lo que nombra el script>). Itaka la conservará y actualizará esos documentos al cerrar cada change, en lugar de crear `features/`.» Con la aprobación, agrega `--own-knowledge` al comando del paso 4.
    - Solo si el proyecto publica `docs/` como página web (por ejemplo, con MkDocs, Docusaurus o GitHub Pages), agrega antes de «¿Continúo?»: «Este proyecto publica `docs/` como página web, así que `docs/rules.md` también podría publicarse.» Si no la publica, no menciones esas herramientas.
 4. Con la aprobación, ejecuta el mismo comando sin `--check`. La petición autoriza los cambios solicitados, salvo la confirmación del paso 3; no repitas una aprobación ya proporcionada.

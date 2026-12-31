@@ -1,7 +1,7 @@
 """Configura Itaka en un proyecto.
 
-Uso: python3 setup.py --root <proyecto> --language <código> [--changes-language <código>]
-                       [--own-knowledge] [--check]
+Uso: python3 setup.py --root <proyecto> --language <código> --code-language <código>
+                       [--changes-language <código>] [--own-knowledge] [--check]
 
 Antes, comprueba con repository.py que la carpeta sea la raíz de su repositorio y que haya git y
 GitHub CLI. Crea o completa .itaka/config.yaml, crea docs/rules.md y .itaka/rules.md, los enlaza
@@ -108,10 +108,11 @@ def validate(data):
         return
     if not isinstance(language, dict):
         raise SetupError('.itaka/config.yaml: language debe ser un grupo con default y, '
-                         'opcionalmente, changes; por ejemplo:\nlanguage:\n  default: en')
-    unknown = set(language) - {'default', 'changes'}
+                         'opcionalmente, changes y code; por ejemplo:\nlanguage:\n  default: en')
+    unknown = set(language) - {'default', 'changes', 'code'}
     if unknown or 'default' not in language:
-        raise SetupError('.itaka/config.yaml: language solo admite default, obligatorio, y changes')
+        raise SetupError('.itaka/config.yaml: language solo admite default, obligatorio, '
+                         'changes y code')
     for key, code in language.items():
         if not CODE.fullmatch(code):
             raise SetupError(f'.itaka/config.yaml: language.{key} no es un código de idioma: {code!r}')
@@ -151,10 +152,11 @@ def render_workspace(section):
     return '\n'.join(lines) + '\n'
 
 
-def render(default, changes, own, workspace=None):
+def render(default, changes, code, own, workspace=None):
     text = asset('config-template.yaml')
     text = text.replace('default: <idioma>', f'default: {default}')
     text = text.replace('changes: <idioma>', f'changes: {changes}')
+    text = text.replace('code: <idioma>', f'code: {code}')
     return text + ('knowledge:\n  layout: own\n' if own else '') + render_workspace(workspace)
 
 
@@ -194,7 +196,7 @@ def own_documents(root):
                   for item in knowledge.iterdir() if item.name not in KNOWLEDGE)
 
 
-def plan(root, language, changes_language, own=False):
+def plan(root, language, changes_language, code_language, own=False):
     """Devuelve (cambios, traducir, siguiente) sin escribir. Cada cambio es (acción, ruta, contenido)."""
     changes, translate = [], []
     config = target(root, '.itaka/config.yaml')
@@ -207,11 +209,15 @@ def plan(root, language, changes_language, own=False):
     default = language or existing.get('default')
     if not default:
         raise SetupError('falta --language: el proyecto no tiene idioma configurado')
-    if not CODE.fullmatch(default) or (changes_language and not CODE.fullmatch(changes_language)):
+    code = code_language or existing.get('code')
+    if not code:
+        raise SetupError('falta --code-language: el proyecto no tiene configurado el idioma de los '
+                         'nombres en el código')
+    changes_code = changes_language or existing.get('changes') or default
+    if not all(CODE.fullmatch(item) for item in (default, changes_code, code)):
         raise SetupError('los idiomas se indican con un código como es, en o pt-BR')
     own = own or (data.get('knowledge') or {}).get('layout') == 'own'
-    wanted = render(default, changes_language or existing.get('changes') or default, own,
-                    data.get('workspace'))
+    wanted = render(default, changes_code, code, own, data.get('workspace'))
     if current is None:
         changes.append(('crear', config, wanted))
     elif parse(wanted) != data:
@@ -266,7 +272,7 @@ def write(path, content):
     temporary.replace(path)
 
 
-def setup(root, language=None, changes_language=None, check=False, own=False):
+def setup(root, language=None, changes_language=None, code_language=None, check=False, own=False):
     root = Path(root).resolve()
     if not root.is_dir():
         raise SetupError(f'no existe el proyecto: {root}')
@@ -274,7 +280,7 @@ def setup(root, language=None, changes_language=None, check=False, own=False):
         repository.check(root, configured=False)
     except repository.RepositoryError as error:
         raise SetupError(str(error)) from None
-    changes, translate, step = plan(root, language, changes_language, own)
+    changes, translate, step = plan(root, language, changes_language, code_language, own)
     if not check:
         for _, path, content in changes:
             write(path, content)
@@ -289,13 +295,14 @@ def main():
     parser.add_argument('--root', type=Path, default=Path.cwd(), help='carpeta del proyecto')
     parser.add_argument('--language', help='idioma del proyecto, como es o en')
     parser.add_argument('--changes-language', help='idioma de docs/changes/, si es distinto')
+    parser.add_argument('--code-language', help='idioma de los nombres en el código, como en')
     parser.add_argument('--own-knowledge', action='store_true',
                         help='conserva la organización propia de docs/knowledge/ (knowledge.layout: own)')
     parser.add_argument('--check', action='store_true', help='solo informa; no escribe')
     args = parser.parse_args()
     try:
-        changes, translate, step = setup(args.root, args.language, args.changes_language, args.check,
-                                         args.own_knowledge)
+        changes, translate, step = setup(args.root, args.language, args.changes_language,
+                                         args.code_language, args.check, args.own_knowledge)
         root = args.root.resolve()
         own = own_documents(root)
         configured = 'layout: own' in (read(root/'.itaka/config.yaml') or '')

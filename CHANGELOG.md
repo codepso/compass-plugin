@@ -2,6 +2,12 @@
 
 Cambios de cada versión de Itaka, de la más reciente a la más antigua.
 
+## 0.2.9 - 2026-12-31
+
+### Añadido
+
+- `language.code` en `.itaka/config.yaml` define el idioma de los nombres en el código, como los de componentes, funciones, variables y archivos de código, separado del de los documentos, comentarios y textos. `setup` siempre lo escribe: propone el que ya usa el código o, si no hay código, `en`. Sin el campo, los nombres siguen en `default`. Un proyecto ya configurado lo recibe al ejecutar otra vez `setup`; las versiones anteriores de Itaka no admiten el campo, así que antes todo el equipo debe actualizar el plugin.
+
 ## 0.2.8 - 2026-12-29
 
 ### Cambiado

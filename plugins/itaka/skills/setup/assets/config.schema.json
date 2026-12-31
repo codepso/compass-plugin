@@ -23,6 +23,10 @@
         "changes": {
           "type": "string",
           "pattern": "^[a-z]{2}(-[A-Z]{2})?$"
+        },
+        "code": {
+          "type": "string",
+          "pattern": "^[a-z]{2}(-[A-Z]{2})?$"
         }
       }
     },

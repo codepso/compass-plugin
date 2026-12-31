@@ -10,7 +10,7 @@ Usa minúsculas y guiones.
 
 Nombra la carpeta por la feature, sin verbo: `pagos-en-linea`.
 
-Los nombres de carpetas y archivos van en el idioma `default` del proyecto según [Language](language.md#idioma-del-proyecto), también en `docs/changes/`. Con `default: en`, la carpeta anterior es `online-payments`.
+Los nombres de carpetas y archivos de la documentación van en el idioma `default` del proyecto según [Language](language.md#idioma-del-proyecto), también en `docs/changes/`. Con `default: en`, la carpeta anterior es `online-payments`.
 
 ## Plantillas
 

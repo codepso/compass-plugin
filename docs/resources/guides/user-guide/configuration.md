@@ -15,7 +15,8 @@ Lo crea `/itaka:setup`. Puedes editarlo a mano después.
 schema_version: 1
 language:
   default: es
-  changes: en
+  changes: es
+  code: en
 knowledge:
   layout: own
 ```
@@ -25,6 +26,7 @@ knowledge:
 | `schema_version` | Sí | La versión del formato. Siempre es `1`. |
 | `language.default` | Sí, si hay `language` | El idioma en que Itaka escribe, como código: `es`, `en` o `pt-BR`. `setup` siempre lo escribe. |
 | `language.changes` | No | Otro idioma solo para `docs/changes/`. Sin este campo, los changes usan `default`. |
+| `language.code` | No | El idioma de los nombres en el código: componentes, funciones, variables y archivos de código. Los comentarios y textos siguen en `default`. Sin este campo, los nombres usan `default`. `setup` siempre lo escribe: propone el que ya usa tu código o, si no hay código, `en`. |
 | `knowledge.layout` | No | Con `own`, Itaka conserva la organización que ya tenía `docs/knowledge/` y actualiza esos documentos en lugar de crear otros. `setup` lo propone si la encuentra. |
 | `workspace` | No | Solo en un proyecto que pertenece a un workspace. Se explica abajo. |
 
