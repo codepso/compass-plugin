@@ -187,7 +187,7 @@ Elige la carpeta según la función del documento. Las rutas parten de la raíz 
 
 | Contenido | Carpeta |
 | --- | --- |
-| Procedimientos que un agente puede ejecutar | `docs/automation/` |
+| Solo agentes y prompts: instrucciones escritas para un agente. Si el documento le explica algo a una persona, es una guía, aunque un agente ejecute los pasos | `docs/automation/` |
 | Funcionalidades, reglas de negocio e implementación vigentes de una parte del producto | `docs/knowledge/features/<feature>.md` |
 | Visión general, arquitectura, roles, integraciones y deuda | `docs/knowledge/`: `overview.md`, `architecture.md`, `roles.md`, `integrations.md` y `debt.md` |
 | Lo entregado | `CHANGELOG.md`, en la raíz |

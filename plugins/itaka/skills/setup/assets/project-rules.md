@@ -40,5 +40,5 @@ Reglas para cualquier tarea en este proyecto.
 | Investigación | `docs/research/` | Hallazgos y evidencia para tomar decisiones. |
 | Recursos | `docs/resources/` | Material de consulta, ejemplos y anexos compartidos. |
 | Guías | `docs/resources/guides/` | Guías del proyecto para personas, como instalar, configurar o usar el sistema. |
-| Automatización | `docs/automation/` | Procedimientos que ejecuta un agente. |
+| Automatización | `docs/automation/` | Solo agentes y prompts: instrucciones escritas para un agente. Si el documento le explica algo a una persona, es una guía, aunque un agente ejecute los pasos. |
 | Triage | `docs/triage/` | Documentos pendientes de organizar. |

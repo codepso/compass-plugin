@@ -2,6 +2,12 @@
 
 Cambios de cada versión de Itaka, de la más reciente a la más antigua.
 
+## 0.2.11 - 2027-01-01
+
+### Cambiado
+
+- `docs/automation/` es solo para agentes y prompts. Un documento que le explica algo a una persona es una guía y va en `docs/resources/guides/`, aunque un agente ejecute los pasos. Lo aclaran la [ubicación de documentos](plugins/itaka/knowledge/okf/directory-structure/base.md#ubicación-de-documentos) y la [plantilla de reglas](plugins/itaka/skills/setup/assets/project-rules.md) del proyecto. Un proyecto ya configurado conserva su `docs/rules.md`: cambia a mano la fila «Automatización».
+
 ## 0.2.10 - 2026-12-31
 
 ### Cambiado
