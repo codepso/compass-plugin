@@ -38,7 +38,7 @@ Reglas para trabajar con Itaka en este proyecto.
 - Antes de crear o revisar documentos, usa la skill `okf-organize` de Itaka: contiene las reglas de nombres, títulos, índices, enlaces e instrucciones compartidas.
 - Si ya existe un documento con el mismo propósito, indica su ruta y propón qué cambiar. Espera la aprobación explícita del usuario antes de crear, editar, mover o eliminar cualquier documento. Las actualizaciones que forman parte de un cambio de código aprobado, como exige `code-rules`, no necesitan una aprobación aparte.
 - Las carpetas e `index.md` de la estructura de `docs/` de Itaka se crean siempre, aunque estén vacíos.
-- Describe cada parte del producto en `docs/knowledge/features/<feature>.md`, con sus funcionalidades, sus reglas de negocio y su implementación vigentes. Las decisiones que afectan a todo el ámbito van en `docs/knowledge/architecture.md`, los roles en `roles.md` y los servicios de terceros en `integrations.md`. Con `knowledge.layout: own` en `.itaka/config.yaml`, actualiza los documentos que el proyecto ya tiene en `docs/knowledge/`.
+- Describe cada feature en `docs/knowledge/features/<feature>.md`, con sus funcionalidades, sus reglas de negocio y su implementación vigentes. Una feature es algo que una persona u otro sistema puede hacer con el producto, o que el producto hace por ellos. La identidad visual, los textos y la configuración no son features. Las decisiones que afectan a todo el ámbito van en `docs/knowledge/architecture.md`, los roles en `roles.md` y los servicios de terceros en `integrations.md`. Con `knowledge.layout: own` en `.itaka/config.yaml`, actualiza los documentos que el proyecto ya tiene en `docs/knowledge/`.
 
 ## Agentes y skills
 

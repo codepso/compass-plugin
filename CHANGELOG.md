@@ -2,6 +2,12 @@
 
 Cambios de cada versión de Itaka, de la más reciente a la más antigua.
 
+## 0.2.12 - 2027-01-01
+
+### Cambiado
+
+- Itaka define qué es una feature: algo que una persona u otro sistema puede hacer con el producto, o que el producto hace por ellos. La identidad visual, los textos, la configuración y la preparación de un entorno no lo son, así que [cerrar un change](plugins/itaka/skills/sdd-close/references/close-change.md) que solo cambia eso ya no crea una en `docs/knowledge/features/`. También lo dicen las [reglas de Itaka](plugins/itaka/skills/setup/assets/itaka-rules.md), que un proyecto ya configurado recibe al ejecutar otra vez `setup`.
+
 ## 0.2.11 - 2027-01-01
 
 ### Cambiado
